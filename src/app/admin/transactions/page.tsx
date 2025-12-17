@@ -1,18 +1,16 @@
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Receipt } from "lucide-react";
+import { TransactionsClient } from "./components/client";
+import { getCollectionData } from "@/services/firestore";
+import type { Transaction } from "@/types";
 
-export default function AdminTransactionsPage() {
+export default async function TransactionsPage() {
+  const transactions = await getCollectionData<Transaction>('transactions');
+
   return (
-    <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed shadow-sm">
-      <div className="flex flex-col items-center gap-1 text-center">
-        <Receipt className="h-12 w-12 text-muted-foreground" />
-        <h3 className="text-2xl font-bold tracking-tight">
-          Transaction History
-        </h3>
-        <p className="text-sm text-muted-foreground">
-          This section is under construction. Come back soon!
-        </p>
+    <div>
+      <div className="flex items-center justify-between mb-4">
+        <h1 className="text-2xl font-bold">Transactions ({transactions.length})</h1>
       </div>
+      <TransactionsClient data={transactions} />
     </div>
   );
 }
