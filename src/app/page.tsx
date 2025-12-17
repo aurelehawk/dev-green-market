@@ -5,15 +5,19 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ShoppingCart, Leaf, Zap, Award } from 'lucide-react';
 import NavBar from '@/components/common/NavBar';
 import Footer from '@/components/common/Footer';
-import { placeholderImages } from '@/lib/placeholder-images';
+import { getCollectionData } from '@/services/firestore';
+import type { Product } from '@/types';
+import ProductCard from './markets/products/components/ProductCard';
 
-export default function LandingPage() {
-  const heroImage = placeholderImages.find(p => p.id === 'hero-1');
-  const productImages = [
-    placeholderImages.find(p => p.id === 'product-1'),
-    placeholderImages.find(p => p.id === 'product-2'),
-    placeholderImages.find(p => p.id === 'product-3'),
-  ].filter(Boolean);
+
+export default async function LandingPage() {
+  const products = await getCollectionData<Product>('products');
+  const featuredProducts = products.slice(0, 3);
+  const heroImage = { // This can be moved to a CMS or settings in Firestore
+      imageUrl: "https://images.unsplash.com/photo-1571862442951-8fe307837117?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsdXNoJTIwZmllbGR8ZW58MHx8fHwxNzY1OTE2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      description: "A vibrant, lush green field under a clear blue sky, representing freshness and nature.",
+      imageHint: "lush field"
+  };
 
   const features = [
     {
@@ -38,7 +42,6 @@ export default function LandingPage() {
       <NavBar />
       <main className="flex-grow">
         <section className="relative h-[60vh] md:h-[80vh] w-full">
-          {heroImage && (
             <Image
               src={heroImage.imageUrl}
               alt={heroImage.description}
@@ -47,7 +50,6 @@ export default function LandingPage() {
               priority
               data-ai-hint={heroImage.imageHint}
             />
-          )}
           <div className="absolute inset-0 bg-black/50" />
           <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-white p-4">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
@@ -70,28 +72,8 @@ export default function LandingPage() {
               Featured Products
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {productImages.map((p, index) => p && (
-                <Card key={index} className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-                  <CardHeader className="p-0">
-                    <div className="aspect-w-4 aspect-h-3">
-                      <Image
-                        src={p.imageUrl}
-                        alt={p.description}
-                        width={400}
-                        height={300}
-                        className="object-cover"
-                        data-ai-hint={p.imageHint}
-                      />
-                    </div>
-                  </CardHeader>
-                  <CardContent className="p-6">
-                    <CardTitle className="text-xl">Organic Veggies</CardTitle>
-                    <p className="mt-2 text-muted-foreground">Fresh from the farm</p>
-                    <Button asChild variant="outline" className="mt-4">
-                      <Link href="/markets/products">View Details</Link>
-                    </Button>
-                  </CardContent>
-                </Card>
+              {featuredProducts.map((product) => (
+                <ProductCard key={product.uid} product={product} />
               ))}
             </div>
           </div>

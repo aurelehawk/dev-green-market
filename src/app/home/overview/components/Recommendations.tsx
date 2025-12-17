@@ -23,10 +23,14 @@ export function Recommendations() {
 
     async function fetchRecommendations() {
       try {
-        const result = await getPersonalizedRecommendations(mockUserData);
-        if (result && result.productRecommendations) {
-            const allProducts = await getCollectionData<Product>('products');
-            const products = allProducts.filter(p => result.productRecommendations.includes(p.uid));
+        setLoading(true);
+        const [allProducts, recommendationResult] = await Promise.all([
+          getCollectionData<Product>('products'),
+          getPersonalizedRecommendations(mockUserData)
+        ]);
+        
+        if (recommendationResult && recommendationResult.productRecommendations) {
+            const products = allProducts.filter(p => recommendationResult.productRecommendations.includes(p.uid));
             setRecommendedProducts(products);
         }
       } catch (error) {
@@ -58,7 +62,7 @@ export function Recommendations() {
   }
 
   return (
-    <Carousel opts={{ align: "start", loop: true }} className="w-full">
+    <Carousel opts={{ align: "start", loop: recommendedProducts.length > 3 }} className="w-full">
       <CarouselContent>
         {recommendedProducts.map((product) => (
           <CarouselItem key={product.uid} className="md:basis-1/2 lg:basis-1/3">
@@ -69,7 +73,7 @@ export function Recommendations() {
                         <Image src={product.imageUrl || 'https://picsum.photos/seed/placeholder/400/300'} alt={product.name} fill className="object-cover" />
                     </div>
                   <h4 className="text-lg font-semibold">{product.name}</h4>
-                  <p className="text-muted-foreground text-sm">{product.description}</p>
+                  <p className="text-muted-foreground text-sm line-clamp-2">{product.description}</p>
                    <Button variant="outline" size="sm" className="mt-auto">View Product</Button>
                 </CardContent>
               </Card>

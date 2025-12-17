@@ -61,7 +61,7 @@ export const columns: ColumnDef<Product>[] = [
         return (
             <div className="flex items-center gap-4">
                 <div className="relative h-12 w-12 rounded-md overflow-hidden">
-                    <Image src={product.imageUrl || 'https://picsum.photos/seed/placeholder/100/100'} alt={product.name} fill className="object-cover" />
+                    <Image src={product.imageUrl || 'https://picsum.photos/seed/placeholder/100/100'} alt={product.name} width={48} height={48} className="object-cover" />
                 </div>
                 <span className="font-medium">{product.name}</span>
             </div>
@@ -72,19 +72,19 @@ export const columns: ColumnDef<Product>[] = [
     accessorKey: "categoryId",
     header: "Category",
     cell: ({ row }) => {
-        const [categories, setCategories] = useState<Category[]>([]);
+        const [categoryName, setCategoryName] = useState('Loading...');
+        const categoryId = row.getValue("categoryId") as string;
         
         useEffect(() => {
             const fetchCategories = async () => {
                 const fetchedCategories = await getCollectionData<Category>('categories');
-                setCategories(fetchedCategories);
+                const category = fetchedCategories.find(c => c.uid === categoryId);
+                setCategoryName(category ? category.name : 'N/A');
             }
             fetchCategories();
-        }, []);
+        }, [categoryId]);
 
-        const categoryId = row.getValue("categoryId") as string;
-        const category = categories.find(c => c.uid === categoryId);
-        return <div>{category ? category.name : 'N/A'}</div>
+        return <div>{categoryName}</div>
     }
   },
   {
