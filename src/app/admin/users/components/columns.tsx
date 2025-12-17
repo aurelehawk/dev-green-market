@@ -57,7 +57,11 @@ export const columns: ColumnDef<User>[] = [
     },
     cell: ({ row }) => {
         const user = row.original;
-        const fallback = user.username ? user.username.charAt(0).toUpperCase() : user.email.charAt(0).toUpperCase();
+        const fallback = user.username
+          ? user.username.charAt(0).toUpperCase()
+          : user.email
+          ? user.email.charAt(0).toUpperCase()
+          : "U";
         return (
             <div className="flex items-center gap-3">
                 <Avatar>
