@@ -23,7 +23,9 @@ export default function NavBar() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
         <div className="mr-4 hidden md:flex">
-          <Logo />
+          <Link href="/" aria-label="Home">
+            <Logo />
+          </Link>
         </div>
 
         {/* Mobile Menu */}
@@ -36,7 +38,9 @@ export default function NavBar() {
             </SheetTrigger>
             <SheetContent side="left">
               <div className="py-6">
-                <Logo />
+                 <Link href="/" aria-label="Home" onClick={() => setMobileMenuOpen(false)}>
+                    <Logo />
+                 </Link>
               </div>
               <nav className="flex flex-col gap-4">
                 {navLinks.map((link) => (
