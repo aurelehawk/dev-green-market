@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -27,10 +28,16 @@ export function UserSidebar() {
         <SidebarMenu>
           {userNavItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} legacyBehavior passHref>
-                <SidebarMenuButton isActive={pathname === item.href} tooltip={item.label}>
-                  <item.icon />
-                  <span>{item.label}</span>
+              <Link href={item.href}>
+                <SidebarMenuButton 
+                  isActive={pathname === item.href} 
+                  tooltip={item.label}
+                  asChild
+                >
+                  <div>
+                    <item.icon />
+                    <span>{item.label}</span>
+                  </div>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -50,7 +57,7 @@ export function UserSidebar() {
                     <p className="text-xs text-muted-foreground truncate">john.doe@example.com</p>
                 </div>
             </div>
-            <Link href="/" legacyBehavior passHref>
+            <Link href="/">
                 <Button variant="outline" className="w-full">
                     <LogOut className="mr-2 h-4 w-4" />
                     Logout
