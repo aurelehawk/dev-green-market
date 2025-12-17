@@ -1,18 +1,21 @@
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { ListOrdered } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { PlusCircle } from "lucide-react";
+import { CategoriesClient } from "./components/client";
+import { getCollectionData } from "@/services/firestore";
+import type { Category } from "@/types";
 
-export default function AdminCategoriesPage() {
+export default async function CategoriesPage() {
+  const categories = await getCollectionData<Category>('categories');
+
   return (
-    <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed shadow-sm">
-      <div className="flex flex-col items-center gap-1 text-center">
-        <ListOrdered className="h-12 w-12 text-muted-foreground" />
-        <h3 className="text-2xl font-bold tracking-tight">
-          Category Management
-        </h3>
-        <p className="text-sm text-muted-foreground">
-          This section is under construction. Come back soon!
-        </p>
+    <div>
+      <div className="flex items-center justify-between mb-4">
+        <h1 className="text-2xl font-bold">Categories ({categories.length})</h1>
+        <Button>
+          <PlusCircle className="mr-2 h-4 w-4" /> Add Category
+        </Button>
       </div>
+      <CategoriesClient data={categories} />
     </div>
   );
 }
