@@ -1,18 +1,21 @@
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { PlusCircle } from "lucide-react";
+import { UsersClient } from "./components/client";
+import { getCollectionData } from "@/services/firestore";
+import type { User } from "@/types";
 
-export default function AdminUsersPage() {
+export default async function UsersPage() {
+  const users = await getCollectionData<User>('users');
+
   return (
-    <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed shadow-sm">
-      <div className="flex flex-col items-center gap-1 text-center">
-        <Users className="h-12 w-12 text-muted-foreground" />
-        <h3 className="text-2xl font-bold tracking-tight">
-          User Management
-        </h3>
-        <p className="text-sm text-muted-foreground">
-          This section is under construction. Come back soon!
-        </p>
+    <div>
+      <div className="flex items-center justify-between mb-4">
+        <h1 className="text-2xl font-bold">Users ({users.length})</h1>
+        <Button>
+          <PlusCircle className="mr-2 h-4 w-4" /> Add User
+        </Button>
       </div>
+      <UsersClient data={users} />
     </div>
   );
 }
