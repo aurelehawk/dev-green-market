@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardHeader } from "@/components/ui/card";
-import { mockCategories } from "@/lib/mock-data";
 import { placeholderImages } from '@/lib/placeholder-images';
+import { getCollectionData } from '@/services/firestore';
+import type { Category } from '@/types';
 
-export default function CategoriesPage() {
-  const categories = mockCategories;
+export default async function CategoriesPage() {
+  const categories = await getCollectionData<Category>('categories');
 
   const categoryImages = {
     'cat-1': placeholderImages.find(p => p.id === 'category-1'),

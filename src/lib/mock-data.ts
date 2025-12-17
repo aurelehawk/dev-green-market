@@ -1,6 +1,9 @@
 import type { Product, Category, User, Transaction } from '@/types';
 import { placeholderImages } from './placeholder-images';
 
+// This data is now only used for seeding the database via `npm run seed`.
+// The application will fetch data directly from Firestore.
+
 export const mockCategories: Category[] = [
   { uid: 'cat-1', name: 'Vegetables', description: 'Fresh from the farm.', parentId: null, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
   { uid: 'cat-2', name: 'Fruits', description: 'A variety of sweet fruits.', parentId: null, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },

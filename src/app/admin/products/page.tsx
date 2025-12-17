@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { PlusCircle } from "lucide-react";
 import { ProductsClient } from "./components/client";
-import { mockProducts } from "@/lib/mock-data";
+import { getCollectionData } from "@/services/firestore";
+import type { Product } from "@/types";
 
 export default async function ProductsPage() {
-  // In a real app, you would fetch this data from Firebase
-  const products = mockProducts;
+  const products = await getCollectionData<Product>('products');
 
   return (
     <div>

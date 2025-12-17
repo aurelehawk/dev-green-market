@@ -1,25 +1,60 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { mockProducts, mockCategories } from '@/lib/mock-data';
 import { useCart } from '@/hooks/use-cart';
 import { ShoppingCart, Plus, Minus } from 'lucide-react';
+import { getDocumentData, getCollectionData } from '@/services/firestore';
+import type { Product, Category } from '@/types';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function ProductDetailPage({ params }: { params: { productId: string } }) {
   const [quantity, setQuantity] = useState(1);
   const { addItem } = useCart();
-  
-  const product = mockProducts.find((p) => p.uid === params.productId);
+  const [product, setProduct] = useState<Product | null>(null);
+  const [category, setCategory] = useState<Category | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  if (!product) {
-    notFound();
+  useEffect(() => {
+    async function fetchData() {
+      setLoading(true);
+      const fetchedProduct = await getDocumentData<Product>('products', params.productId);
+      if (fetchedProduct) {
+        setProduct(fetchedProduct);
+        const allCategories = await getCollectionData<Category>('categories');
+        setCategory(allCategories.find(c => c.uid === fetchedProduct.categoryId) || null);
+      } else {
+        notFound();
+      }
+      setLoading(false);
+    }
+    fetchData();
+  }, [params.productId]);
+
+
+  if (loading || !product) {
+    return (
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+            <div className="relative aspect-square w-full max-w-lg mx-auto overflow-hidden rounded-lg shadow-lg">
+                <Skeleton className="h-full w-full" />
+            </div>
+            <div>
+                <Skeleton className="h-4 w-24 mb-2" />
+                <Skeleton className="h-10 w-3/4 mb-4" />
+                <Skeleton className="h-20 w-full mb-6" />
+                <Skeleton className="h-12 w-32 mb-8" />
+                <div className="flex gap-4">
+                    <Skeleton className="h-12 w-48" />
+                    <Skeleton className="h-12 w-36" />
+                </div>
+            </div>
+        </div>
+    )
   }
-  
-  const category = mockCategories.find((c) => c.uid === product.categoryId);
+
   const formattedPrice = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",

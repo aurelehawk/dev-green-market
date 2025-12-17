@@ -1,15 +1,17 @@
 import { notFound } from 'next/navigation';
-import { mockProducts, mockCategories } from "@/lib/mock-data";
 import ProductCard from "../../products/components/ProductCard";
+import { getCollectionData, getDocumentData } from '@/services/firestore';
+import type { Category, Product } from '@/types';
 
-export default function CategoryProductsPage({ params }: { params: { categoryId: string } }) {
-  const category = mockCategories.find((c) => c.uid === params.categoryId);
+export default async function CategoryProductsPage({ params }: { params: { categoryId: string } }) {
+  const category = await getDocumentData<Category>('categories', params.categoryId);
   
   if (!category) {
     notFound();
   }
 
-  const products = mockProducts.filter((p) => p.categoryId === params.categoryId);
+  const allProducts = await getCollectionData<Product>('products');
+  const products = allProducts.filter((p) => p.categoryId === params.categoryId);
 
   return (
     <div>

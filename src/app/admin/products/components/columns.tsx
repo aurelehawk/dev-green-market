@@ -16,8 +16,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Checkbox } from "@/components/ui/checkbox";
 
-import type { Product } from "@/types";
-import { mockCategories } from "@/lib/mock-data";
+import type { Product, Category } from "@/types";
+import { useEffect, useState } from "react";
+import { getCollectionData } from "@/services/firestore";
 
 export const columns: ColumnDef<Product>[] = [
   {
@@ -71,8 +72,18 @@ export const columns: ColumnDef<Product>[] = [
     accessorKey: "categoryId",
     header: "Category",
     cell: ({ row }) => {
+        const [categories, setCategories] = useState<Category[]>([]);
+        
+        useEffect(() => {
+            const fetchCategories = async () => {
+                const fetchedCategories = await getCollectionData<Category>('categories');
+                setCategories(fetchedCategories);
+            }
+            fetchCategories();
+        }, []);
+
         const categoryId = row.getValue("categoryId") as string;
-        const category = mockCategories.find(c => c.uid === categoryId);
+        const category = categories.find(c => c.uid === categoryId);
         return <div>{category ? category.name : 'N/A'}</div>
     }
   },

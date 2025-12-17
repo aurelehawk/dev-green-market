@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { getPersonalizedRecommendations } from '@/ai/flows/personalized-product-recommendations';
-import type { PersonalizedRecommendationsOutput } from '@/ai/flows/personalized-product-recommendations';
-import { mockProducts } from '@/lib/mock-data';
+import { getCollectionData } from '@/services/firestore';
 import type { Product } from '@/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
@@ -26,9 +25,8 @@ export function Recommendations() {
       try {
         const result = await getPersonalizedRecommendations(mockUserData);
         if (result && result.productRecommendations) {
-            // In a real app, you would fetch product details from your backend.
-            // Here, we'll filter our mock data.
-            const products = mockProducts.filter(p => result.productRecommendations.includes(p.uid));
+            const allProducts = await getCollectionData<Product>('products');
+            const products = allProducts.filter(p => result.productRecommendations.includes(p.uid));
             setRecommendedProducts(products);
         }
       } catch (error) {

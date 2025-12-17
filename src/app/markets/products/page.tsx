@@ -1,8 +1,9 @@
-import { mockProducts } from "@/lib/mock-data";
 import ProductCard from "./components/ProductCard";
+import { getCollectionData } from "@/services/firestore";
+import type { Product } from "@/types";
 
-export default function ProductsPage() {
-  const products = mockProducts;
+export default async function ProductsPage() {
+  const products = await getCollectionData<Product>('products');
 
   return (
     <div>

@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Table,
   TableBody,
@@ -8,15 +10,41 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { mockTransactions } from "@/lib/mock-data";
-import { mockUsers } from "@/lib/mock-data";
 import { Button } from "@/components/ui/button";
+import { getCollectionData } from "@/services/firestore";
+import type { Transaction, User } from "@/types";
+import { useEffect, useState } from "react";
 
 export default function OrderHistoryPage() {
-  // Assuming a logged-in user with uid 'user-2' for demonstration
-  const userId = 'user-2';
-  const userTransactions = mockTransactions.filter(t => t.userId === userId);
-  const user = mockUsers.find(u => u.uid === userId);
+  // In a real app, you would get the current user's ID from an auth context
+  const userId = 'user-2'; // Mocking user id for now
+  const [userTransactions, setUserTransactions] = useState<Transaction[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchHistory() {
+      setLoading(true);
+      const allTransactions = await getCollectionData<Transaction>('transactions');
+      const filteredTransactions = allTransactions.filter(t => t.userId === userId);
+      setUserTransactions(filteredTransactions);
+      setLoading(false);
+    }
+    fetchHistory();
+  }, [userId])
+
+  if (loading) {
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Your Order History</CardTitle>
+                <CardDescription>A list of all your past and current orders.</CardDescription>
+            </CardHeader>
+            <CardContent className="text-center p-8">
+                <p className="text-muted-foreground">Loading your order history...</p>
+            </CardContent>
+        </Card>
+    )
+  }
 
   return (
     <Card>
