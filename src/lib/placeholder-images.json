@@ -1,3 +1,70 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "A vibrant, lush green field under a clear blue sky, representing freshness and nature.",
+      "imageUrl": "https://images.unsplash.com/photo-1571862442951-8fe307837117?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsdXNoJTIwZmllbGR8ZW58MHx8fHwxNzY1OTE2Mjg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lush field"
+    },
+    {
+      "id": "product-1",
+      "description": "A close-up of a basket of fresh, colorful organic vegetables.",
+      "imageUrl": "https://images.unsplash.com/photo-1657288089316-c0350003ca49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8b3JnYW5pYyUyMHZlZ2V0YWJsZXN8ZW58MHx8fHwxNzY1OTc2MzUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "organic vegetables"
+    },
+    {
+      "id": "product-2",
+      "description": "Artisanal bread on a wooden cutting board.",
+      "imageUrl": "https://images.unsplash.com/photo-1565801776234-ab37e6392f94?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhcnRpc2FuYWwlMjBicmVhZHxlbnwwfHx8fDE3NjU5Nzg4NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "artisanal bread"
+    },
+    {
+      "id": "product-3",
+      "description": "A collection of various organic fruits like apples, oranges, and bananas.",
+      "imageUrl": "https://images.unsplash.com/photo-1683688684067-b87a189c7503?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxvcmdhbmljJTIwZnJ1aXR8ZW58MHx8fHwxNzY1OTc4ODU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "organic fruit"
+    },
+    {
+      "id": "product-4",
+      "description": "A jar of golden honey with a wooden dipper.",
+      "imageUrl": "https://images.unsplash.com/photo-1629240811918-d92da93a93ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxob25leSUyMGphcnxlbnwwfHx8fDE3NjU4OTM1MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "honey jar"
+    },
+    {
+      "id": "product-5",
+      "description": "A bottle of fresh milk on a rustic table.",
+      "imageUrl": "https://images.unsplash.com/photo-1550583724-b2692b85b150?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bWlsayUyMGJvdHRsZXxlbnwwfHx8fDE3NjU5MjMyMzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "milk bottle"
+    },
+    {
+      "id": "product-6",
+      "description": "Freshly baked croissants on a plate.",
+      "imageUrl": "https://images.unsplash.com/photo-1733860398088-8eafc0e9cdd1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmcmVzaCUyMGNyb2lzc2FudHN8ZW58MHx8fHwxNzY1OTY4MzQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fresh croissants"
+    },
+    {
+      "id": "category-1",
+      "description": "A variety of fresh vegetables on a market stall.",
+      "imageUrl": "https://images.unsplash.com/photo-1757583011787-df2dffdcb9e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dmVnZXRhYmxlJTIwc3RhbGx8ZW58MHx8fHwxNzY1OTc4ODU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vegetable stall"
+    },
+    {
+      "id": "category-2",
+      "description": "An assortment of baked goods in a bakery.",
+      "imageUrl": "https://images.unsplash.com/photo-1738101840141-59f84501bdd8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiYWtlcnklMjBnb29kc3xlbnwwfHx8fDE3NjU5Nzg4NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bakery goods"
+    },
+    {
+      "id": "category-3",
+      "description": "Dairy products including milk, cheese, and yogurt.",
+      "imageUrl": "https://images.unsplash.com/photo-1523473827533-2a64d0d36748?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkYWlyeSUyMHByb2R1Y3RzfGVufDB8fHx8MTc2NTkyNDMyNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dairy products"
+    },
+    {
+      "id": "avatar-1",
+      "description": "A placeholder avatar image for a user.",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjU5NzMyNTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    }
+  ]
 }
