@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DollarSign, Users, CreditCard, Activity } from 'lucide-react';
 import StatCard from './components/StatCard';
@@ -29,7 +30,7 @@ export default function AdminOverviewPage() {
   return (
     <div className="grid gap-6">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <StatCard title="Total Revenue" value="$45,231.89"- icon={<DollarSign className="h-4 w-4 text-muted-foreground" />}- description="+20.1% from last month" />
+        <StatCard title="Total Revenue" value="$45,231.89" icon={<DollarSign className="h-4 w-4 text-muted-foreground" />} description="+20.1% from last month" />
         <StatCard title="New Customers" value="+2350" icon={<Users className="h-4 w-4 text-muted-foreground" />} description="+180.1% from last month" />
         <StatCard title="Sales" value="+12,234" icon={<CreditCard className="h-4 w-4 text-muted-foreground" />} description="+19% from last month" />
         <StatCard title="Active Now" value="+573" icon={<Activity className="h-4 w-4 text-muted-foreground" />} description="+201 since last hour" />
