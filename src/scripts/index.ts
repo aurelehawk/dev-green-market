@@ -1,6 +1,3 @@
-import { config } from 'dotenv';
-config(); // Load environment variables
-
 import { createCollections } from './collections';
 import { createAdminUser } from './admin';
 import { seedData } from './data';
